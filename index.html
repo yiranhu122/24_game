@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="24 Card Game - Use four cards and arithmetic operations to make 24!">
+    <title>24 Card Game</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🃏 24 Card Game</h1>
+            <p class="subtitle">Use all four cards with +, −, ×, ÷ to make 24</p>
+        </header>
+
+        <main>
+            <!-- Cards Display -->
+            <section class="cards-section">
+                <div class="cards-container" id="cardsContainer">
+                    <div class="card" data-index="0">
+                        <span class="card-value">?</span>
+                    </div>
+                    <div class="card" data-index="1">
+                        <span class="card-value">?</span>
+                    </div>
+                    <div class="card" data-index="2">
+                        <span class="card-value">?</span>
+                    </div>
+                    <div class="card" data-index="3">
+                        <span class="card-value">?</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="input-wrapper">
+                    <input 
+                        type="text" 
+                        id="solutionInput" 
+                        placeholder="Enter your solution, e.g., (3+5)*(10-7)"
+                        autocomplete="off"
+                    >
+                    <button id="checkBtn" class="btn btn-primary">Check</button>
+                </div>
+                <div id="feedback" class="feedback"></div>
+            </section>
+
+            <!-- Controls -->
+            <section class="controls-section">
+                <button id="newDealBtn" class="btn btn-secondary">🎴 New Deal</button>
+                <button id="showSolutionsBtn" class="btn btn-secondary">💡 Show Solutions</button>
+            </section>
+
+            <!-- Solutions Display -->
+            <section class="solutions-section hidden" id="solutionsSection">
+                <h3>Possible Solutions</h3>
+                <div id="solutionsList" class="solutions-list"></div>
+            </section>
+
+            <!-- Options Panel -->
+            <section class="options-section">
+                <h3>⚙️ Options</h3>
+                <div class="options-container">
+                    <label class="option-item">
+                        <input type="checkbox" id="autoRedeal" checked>
+                        <span class="checkmark"></span>
+                        <span>Auto-redeal if no solution exists</span>
+                    </label>
+                    <label class="option-item">
+                        <input type="checkbox" id="customCardsToggle">
+                        <span class="checkmark"></span>
+                        <span>Custom cards mode</span>
+                    </label>
+                </div>
+
+                <!-- Custom Cards Input -->
+                <div class="custom-cards-container hidden" id="customCardsContainer">
+                    <div class="custom-cards-inputs">
+                        <select id="customCard1" class="card-select">
+                            <option value="">Card 1</option>
+                        </select>
+                        <select id="customCard2" class="card-select">
+                            <option value="">Card 2</option>
+                        </select>
+                        <select id="customCard3" class="card-select">
+                            <option value="">Card 3</option>
+                        </select>
+                        <select id="customCard4" class="card-select">
+                            <option value="">Card 4</option>
+                        </select>
+                    </div>
+                    <button id="setCustomCardsBtn" class="btn btn-accent">Set Custom Cards</button>
+                </div>
+            </section>
+
+            <!-- Rules Section -->
+            <section class="rules-section">
+                <details>
+                    <summary>📖 How to Play</summary>
+                    <div class="rules-content">
+                        <ul>
+                            <li><strong>Goal:</strong> Make 24 using all four cards</li>
+                            <li><strong>Operations:</strong> Use +, −, *, / (or ×, ÷)</li>
+                            <li><strong>Parentheses:</strong> Use () to control order of operations</li>
+                            <li><strong>Card Values:</strong>
+                                <ul>
+                                    <li>2-10: Face value</li>
+                                    <li>Ace (A): 1 or 14</li>
+                                    <li>Jack (J): 11</li>
+                                    <li>Queen (Q): 12</li>
+                                    <li>King (K): 13</li>
+                                </ul>
+                            </li>
+                            <li><strong>Tip:</strong> Use card names (A, J, Q, K) or their values</li>
+                        </ul>
+                    </div>
+                </details>
+            </section>
+        </main>
+
+        <footer>
+            <p>Each card must be used exactly once</p>
+        </footer>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
